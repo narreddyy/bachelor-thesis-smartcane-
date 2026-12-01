@@ -25,14 +25,17 @@ It deliberately uses **no extra sensors**: just a microcontroller's
 Bluetooth Low Energy (BLE) radio and a phone app, to keep it cheap and
 simple enough for elderly users to adopt.
 
+<p align="center">
+  <img src="images/cane-with-mcu.jpg" width="320" alt="Cane with the ESP32-C3 module and battery strapped below the handle">
+  <br><em>The prototype: ESP32-C3 board and LiPo battery mounted on a standard cane</em>
+</p>
+
 ## How it works
 
-```
-LiPo battery ──► Microcontroller on the cane (BLE) ◄──── Bluetooth ────► Phone app (MIT App Inventor)
-                                                                           │
-                                     RSSI below threshold ────────────────► 10 s vibration alert
-                                     Connection lost      ────────────────► vibration + notification
-```
+<p align="center">
+  <img src="images/system-design.png" width="800" alt="System design: power supply, MCU, cane, mobile phone, Bluetooth connection and alerts">
+  <br><em>System design</em>
+</p>
 
 1. The app scans for nearby Bluetooth devices and connects to the cane.
 2. It continuously reads the **RSSI** (received signal strength) of the link.
@@ -40,6 +43,11 @@ LiPo battery ──► Microcontroller on the cane (BLE) ◄──── Bluetoo
    range), the phone vibrates for 10 seconds.
 4. If the connection drops entirely, the phone vibrates and shows a
    notification.
+
+<p align="center">
+  <img src="images/block-diagram.png" width="420" alt="Block diagram: battery, microcontroller, MIT app, smartphone interface">
+  <br><em>System block diagram</em>
+</p>
 
 ## Hardware
 
@@ -59,11 +67,21 @@ LiPo battery ──► Microcontroller on the cane (BLE) ◄──── Bluetoo
 - BLE was chosen over RFID (short range, costly active tags), GPS (high
   power, poor indoors) and Wi-Fi positioning (needs infrastructure).
 
+| App screen | App logic |
+|:---:|:---:|
+| <img src="images/mobile-app.jpg" width="260" alt="App scanning: list of Bluetooth devices with MAC address and RSSI, ESP32 BLE at the top"> | <img src="images/app-flowchart.png" width="260" alt="Flowchart: scan, connect, monitor RSSI, alert below threshold, disconnect"> |
+| Scan results with live RSSI; the cane (ESP32 BLE) at the top | Scan → connect → monitor RSSI → alert → disconnect |
+
 ## Experiments
 
 Both microcontrollers were tested with a budget phone (**OPPO A16k**) and a
 flagship (**Samsung S22 Ultra**), in an **open** space (no obstructions) and
 a **closed** space (indoors, walls and furniture), with 10 trials each.
+
+| Closed space | Open space |
+|:---:|:---:|
+| <img src="images/closed-space-test.jpg" width="280" alt="Indoor test: cane by a chair with a tape measure running to the phone"> | <img src="images/open-space-test.jpg" width="280" alt="Outdoor test: cane at a park table with a tape measure running to the phone on the grass"> |
+| Indoors, walls and furniture nearby | Outdoors, no obstructions |
 
 **Distance at which the alert triggered (RSSI threshold 50):**
 
@@ -125,6 +143,7 @@ Full per-trial data is in Chapter 7 of the thesis.
 | File | Description |
 |---|---|
 | [`thesis.pdf`](thesis.pdf) | Full thesis report |
+| [`images/`](images) | Figures and photos from the thesis |
 | `README.md` | This summary |
 
 ## Acknowledgments
